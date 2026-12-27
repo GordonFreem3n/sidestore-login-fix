@@ -176,3 +176,7 @@ The default JSON with `OS X 26.6` triggers **503 "bad response from the server"*
 - [Project516](https://github.com/Project516) — new identity retry strategy (`-29004`)
 - [WireGuard on the App Store](https://apps.apple.com/app/wireguard/id1441195209)
 - Build workflow in `.github/workflows/compilar.yml`
+
+---
+
+Extra note: Each time you refresh your apps make sure the EMProxy is running on Developer Options → Start EMProxy
