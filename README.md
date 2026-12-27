@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="./repository-open-graph-template.png" alt="SideStore Fixed Login" width="700">
+</p>
+
 # SideStore Fixed Login (`-20970` / `-29004` / 503)
 
 
