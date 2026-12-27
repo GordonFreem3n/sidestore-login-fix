@@ -5,7 +5,8 @@
 # SideStore Fixed Login (`-20970` / `-29004` / 503)
 
 
-Repository and guide to build and install a patched version of [SideStore](https://github.com/SideStore/SideStore) that bypasses Apple's current login blocks by spoofing Xcode client headers.
+Unofficial patched build of [SideStore](https://github.com/SideStore/SideStore) that works around the Apple ID sign-in errors `-20970` and `-29004`. It is not guaranteed to work: Apple can still reject you.
+
 
  **Quick download:** You can download the prebuilt `.ipa` from the **[Releases](../../releases)** tab of this repository, or build it yourself using **GitHub Actions** (Step 1).
 
@@ -45,7 +46,7 @@ Apple tightened its login and signing validation, causing three different errors
 
 ## Step 2: Install on your iPhone with `iloader` 2.4.8+
 
-Use **iloader 2.4.8 or newer**, since that version fixes `-20970` on the installer side.
+Use **[iloader 2.4.8 or newer](https://github.com/nab138/iloader)**, since that version fixes `-20970` on the installer side.
 
 1. Run `iloader` on your computer (on Linux, e.g., `iloader-linux-amd64.AppImage`).
 2. Confirm the version is **2.4.8+**.
@@ -113,14 +114,14 @@ Open **SideStore** from your home screen.
    - Server: **SideStore (New)** (`https://new.ani.sidestore.io/`)
    - If it still fails, try **jkcoxson** (`https://mac-ani.jkcoxson.com/`).
    - **Auto Rotation:** `OFF`
-3. **Reset `adi.pb`:**
+3. **Reset `adi.pb` on user customizations:**
    - Do this with **Keep Headers** enabled. *(If you uncheck "Keep Headers", your custom Client-Info will be lost).*
 
 ### 4.2 SideSign Config (Raw JSON) — **Critical Step**
 
-The default JSON with `OS X 26.6` triggers **503 "bad response from the server"**. Replace it with this validated configuration:
+The default JSON with `OS X 26.6` triggers **503 "bad response from the server"**. this configuration below worked for me:
 
-1. In SideStore: **Settings → SideSign Config**.
+1. In SideStore: **Settings → User Customizations → SideSign Config**.
 2. Select the **Raw JSON** tab.
 3. Replace the entire content with this JSON:
 
