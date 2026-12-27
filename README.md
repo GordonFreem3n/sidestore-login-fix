@@ -6,6 +6,7 @@
 
 [![Downloads](https://img.shields.io/github/downloads/GordonFreem3n/sidestore-login-fix/total)](https://github.com/GordonFreem3n/sidestore-login-fix/releases)
 ![Build](https://img.shields.io/github/actions/workflow/status/GordonFreem3n/sidestore-login-fix/compilar.yml)
+![iOS](https://img.shields.io/badge/iOS-27.2.1%20tested-blue)
 ![Forks](https://img.shields.io/github/forks/GordonFreem3n/sidestore-login-fix)
 
 Unofficial patched build of [SideStore](https://github.com/SideStore/SideStore) that works around the Apple ID sign-in errors `-20970` and `-29004`. It is not guaranteed to work: Apple can still reject you.
