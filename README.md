@@ -4,6 +4,7 @@
 
 # SideStore Fixed Login (`-20970` / `-29004` / 503)
 
+[![Downloads](https://img.shields.io/github/downloads/GordonFreem3n/sidestore-login-fix/total)](https://github.com/GordonFreem3n/sidestore-login-fix/releases)
 
 Unofficial patched build of [SideStore](https://github.com/SideStore/SideStore) that works around the Apple ID sign-in errors `-20970` and `-29004`. It is not guaranteed to work: Apple can still reject you.
 
