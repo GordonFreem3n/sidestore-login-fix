@@ -17,7 +17,7 @@ Apple tightened its login and signing validation, causing three different errors
 1. **`-20970` (installation / login):** Rejected because the app does not identify itself as a legitimate tool (Xcode).
    - **Code fix:** Applies [SideStore/SideSign PR #14](https://github.com/SideStore/SideSign/pull/14) by *olivame*, which adds `Xcode`, `com.apple.dt.Xcode`, `com.apple.gs.xcode.auth`, and fixes the empty serial number.
 2. **`-29004` (identity rejected):** Apple rejects the authentication attempt and does not retry with new identities.
-   - **Code fix:** Adds the retry logic (up to 40 attempts rotating identities) inspired by *Project516*'s work.
+   - **Code fix:** Adds the retry logic (up to 6 attempts rotating identities) inspired by *Project516*'s work.
 3. **"Failed to sign in, there was a bad response from the server" (HTTP 503):**
    - Occurs even with the patched build when the `User-Agent` / Client-Info uses newer versions (`OS X 26.6` / `Xcode/26.0`) or is missing a build number.
    - **Config fix:** Replace the `SideSign Config` JSON with a valid macOS/Xcode build (`10.15.7; 19H15` + `Xcode/12.0`) and reset the Anisette state.
