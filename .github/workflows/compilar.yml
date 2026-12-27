@@ -42,14 +42,14 @@ jobs:
                       "try await self.signInWithRetry(appleID: appleID, password: password)\n")
           cambiar(op, "    private func signIn(appleID: String, password: String) async throws -> (ALTAccount, ALTAppleAPISession) {\n",
           """    private func signInWithRetry(appleID: String, password: String) async throws -> (ALTAccount, ALTAppleAPISession) {
-                  for attempt in 1..<40 {
+                  for attempt in 1..<6 {
                       do {
                           return try await self.signIn(appleID: appleID, password: password)
                       } catch ALTServerError.underlyingError(code: -29004, message: _) {
                           if self.isCancelled { throw OperationError.cancelled }
                           self.debugLog("[SignInOperation] identidad rechazada \\(attempt), probando otra")
                           AnisetteConfigManager.shared.resetIdentity()
-                          try await Task.sleep(nanoseconds: 2_000_000_000)
+                          try await Task.sleep(nanoseconds: 5_000_000_000)
                       }
                   }
                   return try await self.signIn(appleID: appleID, password: password)
