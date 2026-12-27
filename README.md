@@ -1,6 +1,5 @@
 # SideStore Fixed Login (`-20970` / `-29004` / 503)
 
-# WARNING: This could potentially block your account, use it at your own risk
 
 Repository and guide to build and install a patched version of [SideStore](https://github.com/SideStore/SideStore) that bypasses Apple's current login blocks by spoofing Xcode client headers.
 
