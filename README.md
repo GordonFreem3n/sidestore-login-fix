@@ -2,7 +2,7 @@
   <img src="./repository-open-graph-template.png" alt="SideStore Fixed Login" width="700">
 </p>
 
-# SideStore Fixed Login (`-20970` / `-29004` / 503) + livecontainer bundle builds (stable and nightly)
+# SideStore Fixed Login (`-20970` / `-29004` / 503) + + LiveContainer bundle builds (pinned and nightly)
 
 [![Downloads](https://img.shields.io/github/downloads/GordonFreem3n/sidestore-login-fix/total)](https://github.com/GordonFreem3n/sidestore-login-fix/releases)
 ![Build](https://img.shields.io/github/actions/workflow/status/GordonFreem3n/sidestore-login-fix/compilar.yml)
@@ -14,7 +14,7 @@ Unofficial patched build of [SideStore](https://github.com/SideStore/SideStore) 
 
  **Quick download:** You can download the prebuilt `.ipa` from the **[Releases](../../releases)** tab of this repository, or build it yourself using **GitHub Actions** (Step 1).
 
- The `.ipa` is **unsigned** and is not an official SideStore release. After installing it, you **must** apply the `SideSign Config` JSON from Step 4.2 to avoid the `503 / bad response from the server` error.
+ The `.ipa` files are **unsigned** and are not official releases. If you get `503 / bad response from the server`, apply the `SideSign Config` JSON from Step 4.2.
 
 ---
 
@@ -30,6 +30,24 @@ Apple tightened its login and signing validation, causing three different errors
    - Occurs even with the patched build when the `User-Agent` / Client-Info uses newer versions (`OS X 26.6` / `Xcode/26.0`) or is missing a build number.
    - **Config fix:** Replace the `SideSign Config` JSON with a valid macOS/Xcode build (`10.15.7; 19H15` + `Xcode/12.0`) and reset the Anisette state.
 
+
+## Which file should I download? 
+
+| File | What it is | Sign-in fix |
+|---|---|---|
+| `SideStore.ipa` | SideStore only | this repo's |
+| `LiveContainer-SideStore-fija.ipa` | LiveContainer + SideStore, pinned versions | this repo's |
+| `LiveContainer-SideStore-nightly.ipa` | LiveContainer + SideStore, latest code at build time | LiveContainer's own |
+
+The nightly build uses LiveContainer's own fix: don't apply the Step 4.2 JSON to it unless sign-in fails.
+
+Both LiveContainer builds were tested on iPhone 18 Pro, iOS 27.2.1: sign-in and Refresh All work with WireGuard.
+
+In LiveContainer builds, follow Step 3 and remember to turn on the EMProxy server and start it from Developer Options.
+
+If you already have LocalDevVPN, you can probably skip the WireGuard steps (not tested).
+
+To build them yourself, fork the repo, enable Actions and run the matching workflow
 ---
 
 ## Step 1: Build your own `.ipa` (optional, GitHub Actions)
@@ -49,22 +67,6 @@ If you downloaded a file from **[Releases](../../releases)**, skip to Step 2.
 
 *Never enter your Apple ID or password on GitHub: the build does not need them.*
 
-## Which file should I download? (optional if you don't want to use GitHub Actions)
-
-| File | What it is | Sign-in fix |
-|---|---|---|
-| `SideStore.ipa` | SideStore only | this repo's |
-| `LiveContainer-SideStore-fija.ipa` | LiveContainer + SideStore, pinned versions | this repo's |
-| `LiveContainer-SideStore-nightly.ipa` | LiveContainer + SideStore, latest code at build time | LiveContainer's own |
-
-Both LiveContainer builds were tested on iPhone 18 Pro, iOS 27.2.1: sign-in and Refresh All work with WireGuard.
-
-In LiveContainer builds, follow Step 3 and remember to turn on the EMProxy server and start it from Developer Options.
-
-If you already have LocalDevVPN, you can probably skip the WireGuard steps (not tested).
-
-To build them yourself, fork the repo, enable Actions and run the matching workflow.
----
 
 ## Step 2: Install on your iPhone with `iloader` 2.4.8+
 
@@ -194,7 +196,9 @@ The default JSON with `OS X 26.6` triggers **503 "bad response from the server"*
 - [SideStore/SideSign PR #14 (olivame)](https://github.com/SideStore/SideSign/pull/14) — Xcode headers and `-20970` fix
 - [Project516](https://github.com/Project516) — new identity retry strategy (`-29004`)
 - [WireGuard on the App Store](https://apps.apple.com/app/wireguard/id1441195209)
-- Build workflow in `.github/workflows/compilar.yml`
+- [LiveContainer](https://github.com/LiveContainer/LiveContainer): the app bundled in the LiveContainer builds
+- [BariStore](https://github.com/barismd/BariStore): sign-in fix used by LiveContainer's nightly SideStore
+- Build workflows: `.github/workflows/compilar.yml` and `variantes.yml`
 
 ---
 
