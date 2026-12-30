@@ -48,7 +48,7 @@ In LiveContainer builds, follow Step 3 and remember to turn on the EMProxy serve
 If you already have LocalDevVPN, you can probably skip the WireGuard steps (not tested).
 
 To build them yourself, fork the repo, enable Actions and run the matching workflow
----
+
 
 ## Step 1: Build your own `.ipa` (optional, GitHub Actions)
 
