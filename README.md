@@ -76,7 +76,7 @@ Use **[iloader 2.4.8 or newer](https://github.com/nab138/iloader)**, since that 
 2. Confirm the version is **2.4.8+**.
 3. Run **Reset Anisette State** if needed and sign in. If you get `-29004`, try **StikStore** and a hotspot.
 4. Go to **Import IPA** and select the .ipa you downloaded or built.
-5. When installation finishes, go to **Manage Pairing File** and assign your pairing file to **SideStore**.
+5. When installation finishes, assign your pairing file to the app you just installed.
 
 ---
 
