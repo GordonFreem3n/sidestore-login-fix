@@ -32,17 +32,20 @@ Apple tightened its login and signing validation, causing three different errors
 
 ---
 
-## Step 1: Build your own `.ipa` (GitHub Actions)
+## Step 1: Build your own `.ipa` (optional, GitHub Actions)
 
- If you already downloaded the `.ipa` from **Releases**, you can skip this step and go straight to Step 2.
+If you downloaded a file from **[Releases](../../releases)**, skip to Step 2.
 
-1. Fork this repository or use your own copy (`sidestore-fixed-login`).
-2. Go to the **Actions** tab.
-3. Select the **Compilar SideStore con arreglo** workflow (`.github/workflows/compilar.yml`).
-4. Click **Run workflow** → **Run workflow**.
-5. Wait for it to finish (green checkmark).
-6. Open the completed run, scroll down to **Artifacts**, and download **`SideStore-arreglado`**.
-7. Extract the `.zip`; inside is **`SideStore.ipa`**.
+1. Fork this repository.
+2. Go to the **Actions** tab and enable workflows if GitHub asks.
+3. Pick a workflow:
+   - **Compilar SideStore con arreglo**: SideStore only.
+   - **Compilar LiveContainer + SideStore**: builds both the pinned and nightly versions.
+4. Click **Run workflow** → **Run workflow** and wait for the green checkmark.
+5. Open the run and download from **Artifacts**:
+   - `SideStore-arreglado`, or
+   - `LiveContainer-SideStore-fija` / `LiveContainer-SideStore-nightly` (ignore the `sidestore-para-lc-*` files).
+6. Extract the `.zip` to get the `.ipa`.
 
 *Never enter your Apple ID or password on GitHub: the build does not need them.*
 
