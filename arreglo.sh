@@ -1,0 +1,55 @@
+#!/usr/bin/env bash
+# Aplica el arreglo de -20970 y -29004 a un codigo de SideStore. Correr desde la carpeta de SideStore.
+set -euo pipefail
+BASE=752d1ef602aa792a432ffa1e71646dc1ecf7363c
+PR14=8f2154754f7b8f3d86ece34a1afb14be4ca63c62
+
+# Si el codigo ya trae su propio arreglo (LiveContainer desde el 29/12/2026), no tocar nada
+if [ -f Dependencies/SideSign/Sources/Anisette/SignInFailover.swift ]; then
+  echo "Este codigo ya trae el arreglo de login: no se aplica el parche."
+  exit 0
+fi
+
+# -20970: PR 14 de SideSign (se saltea si el codigo ya lo trae)
+if ! grep -q '"capp"' Dependencies/SideSign/Sources/DeveloperPortal/Authentication.swift; then
+  git -C Dependencies/SideSign fetch -q origin "$BASE" "$PR14"
+  git -C Dependencies/SideSign diff "$BASE" "$PR14" | git -C Dependencies/SideSign apply --3way
+fi
+
+# -29004: reintentar con una identidad nueva
+python3 - <<'PY'
+def cambiar(ruta, viejo, nuevo):
+    texto = open(ruta).read()
+    assert texto.count(viejo) == 1, f"No encontre el lugar a cambiar en {ruta}: {viejo!r}"
+    open(ruta, "w").write(texto.replace(viejo, nuevo))
+
+# -29004: si Apple rechaza la identidad, crear otra (idea de Project516/SideStore#1)
+cambiar("SideStore/Core/Anisette/AnisetteConfigManager.swift",
+        "    private nonisolated var configFileURL: URL {\n",
+        "    public nonisolated func resetIdentity() {\n"
+        "        anisetteAdiBlob = nil\n"
+        "        anisetteIdentifier = nil\n"
+        "        SideSign.AnisetteDataManager.shared.clearCache()\n"
+        "    }\n\n"
+        "    private nonisolated var configFileURL: URL {\n")
+op = "SideStore/Core/Operations/StandaloneOperations/SignInOperation.swift"
+cambiar(op, "try await self.signIn(appleID: appleID, password: password)\n",
+            "try await self.signInWithRetry(appleID: appleID, password: password)\n")
+cambiar(op, "    private func signIn(appleID: String, password: String) async throws -> (ALTAccount, ALTAppleAPISession) {\n",
+"""    private func signInWithRetry(appleID: String, password: String) async throws -> (ALTAccount, ALTAppleAPISession) {
+        for attempt in 1..<6 {
+            do {
+                return try await self.signIn(appleID: appleID, password: password)
+            } catch ALTServerError.underlyingError(code: -29004, message: _) {
+                if self.isCancelled { throw OperationError.cancelled }
+                self.debugLog("[SignInOperation] identidad rechazada \\(attempt), probando otra")
+                AnisetteConfigManager.shared.resetIdentity()
+                try await Task.sleep(nanoseconds: 5_000_000_000)
+            }
+        }
+        return try await self.signIn(appleID: appleID, password: password)
+    }
+
+    private func signIn(appleID: String, password: String) async throws -> (ALTAccount, ALTAppleAPISession) {
+""")
+PY
