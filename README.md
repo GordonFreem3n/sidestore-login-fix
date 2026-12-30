@@ -2,7 +2,7 @@
   <img src="./repository-open-graph-template.png" alt="SideStore Fixed Login" width="700">
 </p>
 
-# SideStore Fixed Login (`-20970` / `-29004` / 503) + + LiveContainer bundle builds (pinned and nightly)
+# SideStore Fixed Login (`-20970` / `-29004` / 503) + LiveContainer bundle builds (pinned and nightly)
 
 [![Downloads](https://img.shields.io/github/downloads/GordonFreem3n/sidestore-login-fix/total)](https://github.com/GordonFreem3n/sidestore-login-fix/releases)
 ![Build](https://img.shields.io/github/actions/workflow/status/GordonFreem3n/sidestore-login-fix/compilar.yml)
