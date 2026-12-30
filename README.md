@@ -2,7 +2,7 @@
   <img src="./repository-open-graph-template.png" alt="SideStore Fixed Login" width="700">
 </p>
 
-# SideStore Fixed Login (`-20970` / `-29004` / 503)
+# SideStore Fixed Login (`-20970` / `-29004` / 503) + livecontainer bundle builds (stable and nightly)
 
 [![Downloads](https://img.shields.io/github/downloads/GordonFreem3n/sidestore-login-fix/total)](https://github.com/GordonFreem3n/sidestore-login-fix/releases)
 ![Build](https://img.shields.io/github/actions/workflow/status/GordonFreem3n/sidestore-login-fix/compilar.yml)
@@ -46,6 +46,21 @@ Apple tightened its login and signing validation, causing three different errors
 
 *Never enter your Apple ID or password on GitHub: the build does not need them.*
 
+## Which file should I download? (optional if you don't want to use GitHub Actions)
+
+| File | What it is | Sign-in fix |
+|---|---|---|
+| `SideStore.ipa` | SideStore only | this repo's |
+| `LiveContainer-SideStore-fija.ipa` | LiveContainer + SideStore, pinned versions | this repo's |
+| `LiveContainer-SideStore-nightly.ipa` | LiveContainer + SideStore, latest code at build time | LiveContainer's own |
+
+Both LiveContainer builds were tested on iPhone 18 Pro, iOS 27.2.1: sign-in and Refresh All work with WireGuard.
+
+In LiveContainer builds, follow Step 3 and remember to turn on the EMProxy server and start it from Developer Options.
+
+If you already have LocalDevVPN, you can probably skip the WireGuard steps (not tested).
+
+To build them yourself, fork the repo, enable Actions and run the matching workflow.
 ---
 
 ## Step 2: Install on your iPhone with `iloader` 2.4.8+
