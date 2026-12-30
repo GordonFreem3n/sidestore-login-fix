@@ -73,12 +73,13 @@ Use **[iloader 2.4.8 or newer](https://github.com/nab138/iloader)**, since that 
 1. Run `iloader` on your computer (on Linux, e.g., `iloader-linux-amd64.AppImage`).
 2. Confirm the version is **2.4.8+**.
 3. Run **Reset Anisette State** if needed and sign in. If you get `-29004`, try **StikStore** and a hotspot.
-4. Go to **Import IPA** and select the `SideStore.ipa` you built or downloaded from Releases.
+4. Go to **Import IPA** and select the .ipa you downloaded or built.
 5. When installation finishes, go to **Manage Pairing File** and assign your pairing file to **SideStore**.
 
 ---
 
 ## Step 3: Set up WireGuard with EMProxy (Local VPN)
+In LiveContainer builds, do these steps in the SideStore inside LiveContainer.
 
 SideStore needs a local VPN tunnel to communicate with its on-device helper. Modern builds use **EMProxy**, a built-in WireGuard server that runs locally on your iPhone. You do **not** need a remote VPN server or an external app; you only need the official WireGuard app to create the system tunnel that routes traffic to EMProxy.
 
